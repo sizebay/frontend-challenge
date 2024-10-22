@@ -13,7 +13,6 @@ export const FilterButton = styled.button`
   cursor: pointer;
   border-radius: 30px;
   transition: border-color;
-
   svg {
     margin-right: 5px;
   }
