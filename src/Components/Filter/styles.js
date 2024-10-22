@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 
 export const FilterContainer = styled.div`
+  display: flex;
+  align-items: center;
   margin-bottom: 20px;
 `;
 
@@ -11,8 +13,10 @@ export const FilterButton = styled.button`
   border: 1px solid ${({ active }) => (active ? '#5bc0de' : '#ccc')};
   color: ${({ active }) => (active ? '#5bc0de' : 'black')};
   cursor: pointer;
-  border-radius: 30px;
-  transition: border-color;
+  border-radius: 25px;
+  transition: border-color 0.3s;
+  height: 40px;
+  padding: 8px 16px;
   svg {
     margin-right: 5px;
   }
