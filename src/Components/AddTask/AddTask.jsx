@@ -1,25 +1,30 @@
 import React, { useState } from 'react';
-import { InputContainer, AddButton } from './styles';
+import { InputContainer, AddButton, Input, IconContainer } from './styles';
+import { FaPlus } from 'react-icons/fa';
 
 const AddTask = ({ onAdd }) => {
   const [newTask, setNewTask] = useState('');
 
   const handleAddTask = () => {
     if (newTask.trim()) {
-      onAdd(newTask); // Chama a função para adicionar a tarefa
-      setNewTask(''); // Limpa o campo de entrada
+      onAdd(newTask);
+      setNewTask('');
     }
   };
 
   return (
     <InputContainer>
-      <input
+      <Input
         type="text"
-        placeholder="Adicionar nova tarefa..."
+        placeholder="Add new item..."
         value={newTask}
         onChange={(e) => setNewTask(e.target.value)}
       />
-      <AddButton onClick={handleAddTask}>+</AddButton>
+      <AddButton onClick={handleAddTask}>
+        <IconContainer>
+          <FaPlus />
+        </IconContainer>
+      </AddButton>
     </InputContainer>
   );
 };

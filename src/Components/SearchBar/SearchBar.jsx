@@ -1,14 +1,25 @@
 import React from 'react';
-import { SearchInput } from './styles';
+import { SearchContainer, SearchInput, SearchIcon } from './styles';
+import { FaSearch, FaTimes } from 'react-icons/fa';
 
 const SearchBar = ({ searchTerm, setSearchTerm }) => {
+  const handleClearSearch = () => {
+    setSearchTerm('');
+  };
+
   return (
-    <SearchInput
-      type="text"
-      placeholder="Buscar itens"
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-    />
+    <SearchContainer>
+      <SearchInput
+        type="text"
+        placeholder="Search Items"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+
+      <SearchIcon onClick={searchTerm ? handleClearSearch : undefined}>
+        {searchTerm ? <FaTimes /> : <FaSearch />}
+      </SearchIcon>
+    </SearchContainer>
   );
 };
 
