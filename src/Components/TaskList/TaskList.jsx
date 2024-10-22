@@ -4,6 +4,7 @@ import SearchBar from '../SearchBar/SearchBar';
 import AddTask from '../AddTask/AddTask';
 import TaskItem from '../TaskItem/TaskItem';
 import { Container } from './styles';
+import { FilterContainer } from './styles';
 
 const TaskList = ({ setProgress }) => {
   const [tasks, setTasks] = useState([]);
@@ -56,8 +57,10 @@ const TaskList = ({ setProgress }) => {
 
   return (
     <Container>
-      <Filter setFilter={handleFilterChange} />
-      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      <FilterContainer>
+        <Filter setFilter={handleFilterChange} />
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      </FilterContainer>
       <AddTask onAdd={addTask} />
       {filteredTasks.length > 0 &&
         filteredTasks.map((task) => (
