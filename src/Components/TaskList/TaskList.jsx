@@ -1,20 +1,30 @@
-// TaskList.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Filter from '../Filter/Filter';
 import SearchBar from '../SearchBar/SearchBar';
 import AddTask from '../AddTask/AddTask';
 import TaskItem from '../TaskItem/TaskItem';
 import { Container } from './styles';
 
-const TaskList = () => {
+const TaskList = ({ setProgress }) => {
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
+  const calculateProgress = () => {
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter((task) => task.completed).length;
+    const progress = totalTasks === 0 ? 0 : (completedTasks / totalTasks) * 100;
+    setProgress(progress);
+  };
+
+  useEffect(() => {
+    calculateProgress();
+  }, [tasks]);
+
   const addTask = (taskText) => {
     const newTask = {
-      id: Date.now(), // Gera um ID único
-      text: taskText, // Texto da tarefa
+      id: Date.now(),
+      text: taskText,
       completed: false,
     };
     setTasks((prevTasks) => [...prevTasks, newTask]);
@@ -23,7 +33,7 @@ const TaskList = () => {
   const completeTask = (taskId) => {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
-        task.id === taskId ? { ...task, completed: true } : task,
+        task.id === taskId ? { ...task, completed: !task.completed } : task,
       ),
     );
   };
@@ -37,11 +47,10 @@ const TaskList = () => {
       task.text && task.text.toLowerCase().includes(searchTerm.toLowerCase());
     if (filter === 'done') return task.completed && matchesSearch;
     if (filter === 'pending') return !task.completed && matchesSearch;
-    return matchesSearch; // 'all' ou nenhum filtro
+    return matchesSearch;
   });
 
   const handleFilterChange = (newFilter) => {
-    // Se o filtro atual é o mesmo que o novo, desmarque-o
     setFilter((prevFilter) => (prevFilter === newFilter ? 'all' : newFilter));
   };
 
@@ -50,35 +59,7 @@ const TaskList = () => {
       <Filter setFilter={handleFilterChange} />
       <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <AddTask onAdd={addTask} />
-
-      {/* Verifica se o filtro é 'done' e se não há tarefas filtradas */}
-      {filter === 'done' && filteredTasks.length === 0 ? (
-        <p>
-          There are no items marked as done.{' '}
-          <span
-            style={{ textDecoration: 'underline', cursor: 'pointer' }}
-            onClick={() => {
-              setFilter('all'); // Altera o filtro para 'all' quando clicado
-            }}
-          >
-            Clear the filter here
-          </span>{' '}
-          to see all items.
-        </p>
-      ) : filter === 'pending' && filteredTasks.length === 0 ? (
-        <p>
-          There are no items marked as pending.{' '}
-          <span
-            style={{ textDecoration: 'underline', cursor: 'pointer' }}
-            onClick={() => {
-              setFilter('all'); // Altera o filtro para 'all' quando clicado
-            }}
-          >
-            Clear the filter here
-          </span>{' '}
-          to see all items.
-        </p>
-      ) : (
+      {filteredTasks.length > 0 &&
         filteredTasks.map((task) => (
           <TaskItem
             key={task.id}
@@ -86,8 +67,7 @@ const TaskList = () => {
             onComplete={() => completeTask(task.id)}
             onDelete={() => deleteTask(task.id)}
           />
-        ))
-      )}
+        ))}
     </Container>
   );
 };
