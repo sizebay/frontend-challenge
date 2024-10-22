@@ -1,10 +1,10 @@
 import React from 'react';
 import { SearchContainer, SearchInput, SearchIcon } from './styles';
-import { FaSearch, FaTimes } from 'react-icons/fa'; // Importando os ícones da lupa e do "X"
+import { FaSearch, FaTimes } from 'react-icons/fa';
 
 const SearchBar = ({ searchTerm, setSearchTerm }) => {
   const handleClearSearch = () => {
-    setSearchTerm(''); // Limpa o texto da barra de pesquisa
+    setSearchTerm('');
   };
 
   return (
@@ -15,7 +15,7 @@ const SearchBar = ({ searchTerm, setSearchTerm }) => {
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-      {/* Exibe o ícone de "X" se houver texto, caso contrário exibe a lupa */}
+
       <SearchIcon onClick={searchTerm ? handleClearSearch : undefined}>
         {searchTerm ? <FaTimes /> : <FaSearch />}
       </SearchIcon>

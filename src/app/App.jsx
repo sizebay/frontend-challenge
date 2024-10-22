@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import Header from './Components/Header/Header.jsx';
-import ProgressBar from './Components/ProgressBar/ProgressBar.jsx';
-import TaskList from './Components/TaskList/TaskList';
+import Header from '../Components/Header/Header.jsx';
+import ProgressBar from '../Components/ProgressBar/ProgressBar.jsx';
+import TaskList from '../Components/TaskList/TaskList';
+import './styles.css';
 
 function App() {
   const [progress, setProgress] = useState(0);

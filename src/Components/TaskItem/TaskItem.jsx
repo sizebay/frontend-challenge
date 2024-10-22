@@ -4,18 +4,14 @@ import { Tooltip, TaskContainer, Button } from './styles';
 
 const TaskItem = ({ task, onComplete, onDelete }) => {
   const [showTooltip, setShowTooltip] = useState(false);
-  const [isActive, setIsActive] = useState(false); // Adicionando estado para o background
-
+  const [isActive, setIsActive] = useState(false);
   const handleClick = () => {
-    setShowTooltip(!showTooltip); // Alterna a exibição do tooltip
-    setIsActive(!isActive); // Alterna o estado ativo para o background
+    setShowTooltip(!showTooltip);
+    setIsActive(!isActive);
   };
 
   return (
-    <TaskContainer
-      onClick={handleClick}
-      style={{ backgroundColor: isActive ? '#FFFFFF' : '#F4F4F4' }} // Altera a cor de fundo
-    >
+    <TaskContainer onClick={handleClick}>
       {showTooltip && <Tooltip>Edit Task</Tooltip>}
       <input type="checkbox" checked={task.completed} onChange={onComplete} />
       <span
