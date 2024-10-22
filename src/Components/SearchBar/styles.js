@@ -8,13 +8,14 @@ export const SearchContainer = styled.div`
 
 export const SearchInput = styled.input`
   flex: 1;
-  padding: 10px;
   padding-right: 40px;
+  padding-left: 16.3px;
   border: 1px solid #ccc;
   border-radius: 4px;
   width: 450px;
   height: 40px;
   outline: none;
+  font-size: 16px;
 
   &:focus {
     border-color: #5bc0de;

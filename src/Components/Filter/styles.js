@@ -3,7 +3,6 @@ import styled from 'styled-components';
 export const FilterContainer = styled.div`
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
 `;
 
 export const FilterButton = styled.button`
