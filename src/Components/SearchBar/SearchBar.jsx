@@ -5,7 +5,7 @@ const SearchBar = ({ searchTerm, setSearchTerm }) => {
   return (
     <SearchInput
       type="text"
-      placeholder="Buscar itens"
+      placeholder="Search Items"
       value={searchTerm}
       onChange={(e) => setSearchTerm(e.target.value)}
     />

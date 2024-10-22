@@ -8,10 +8,13 @@ export const FilterButton = styled.button`
   margin-right: 10px;
   padding: 10px;
   background-color: transparent;
-  border: 1px solid #ccc;
+  border: 1px solid ${({ active }) => (active ? '#5bc0de' : '#ccc')};
+  color: ${({ active }) => (active ? '#5bc0de' : 'black')};
   cursor: pointer;
+  border-radius: 30px;
+  transition: border-color;
 
-  &:hover {
-    background-color: #f0f0f0;
+  svg {
+    margin-right: 5px;
   }
 `;

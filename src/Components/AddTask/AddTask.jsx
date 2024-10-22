@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { InputContainer, AddButton } from './styles';
+import { InputContainer, AddButton, Input } from './styles';
 
 const AddTask = ({ onAdd }) => {
   const [newTask, setNewTask] = useState('');
@@ -13,7 +13,7 @@ const AddTask = ({ onAdd }) => {
 
   return (
     <InputContainer>
-      <input
+      <Input
         type="text"
         placeholder="Adicionar nova tarefa..."
         value={newTask}
