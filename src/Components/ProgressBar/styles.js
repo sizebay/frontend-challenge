@@ -2,16 +2,17 @@ import styled from 'styled-components';
 
 export const ProgressContainer = styled.div`
   background-color: #e0e0e0;
-  overflow: hidden;
-  background: #e4e4e4 0% 0% no-repeat padding-box;
   border-radius: 4px;
-  opacity: 1;
-  margin: 0px 60px 0px 60px;
+  overflow: hidden;
+  width: 100%;
+  height: 24px;
+  margin: 0px 60px 20px 60px;
 `;
 
 export const Progress = styled.div`
-  height: 24px;
-
-  background-color: #e4e4e4;
+  background-color: #5de290;
+  height: 100%;
+  width: ${(props) => props.width || '0%'};
   transition: width 0.3s ease;
+  border-radius: 4px;
 `;
