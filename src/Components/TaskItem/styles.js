@@ -19,14 +19,32 @@ export const Checkbox = styled.input`
 
 export const Tooltip = styled.div`
   position: absolute;
-  background-color: #333;
+  background-color: #848484;
   color: white;
   padding: 5px;
   border-radius: 5px;
-  top: -30px;
+  top: 40px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
+  width: 86px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #848484;
+  }
 `;
 
 export const ButtonGroup = styled.div`
