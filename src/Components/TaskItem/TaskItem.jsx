@@ -1,6 +1,15 @@
 // TaskItem.jsx
 import React, { useState } from 'react';
-import { Tooltip, TaskContainer, Button, Checkbox, ButtonGroup } from './styles';
+import { 
+  Tooltip, 
+  TaskContainer, 
+  Checkbox, 
+  ButtonGroup, 
+  CompleteButton, 
+  DeleteButton, 
+  CompleteIconContainer, 
+  DeleteIconContainer 
+} from './styles';
 
 const TaskItem = ({ task, onComplete, onDelete }) => {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -29,18 +38,16 @@ const TaskItem = ({ task, onComplete, onDelete }) => {
         {task.text}
       </span>
       <ButtonGroup show={isActive}>
-        <Button 
-          onClick={(e) => handleButtonClick(onDelete, e)} 
-          style={{ backgroundColor: 'red' }}
-        >
-          ×
-        </Button>
-        <Button 
-          onClick={(e) => handleButtonClick(onComplete, e)} 
-          style={{ backgroundColor: 'green' }}
-        >
-          ✓
-        </Button>
+        <DeleteButton onClick={(e) => handleButtonClick(onDelete, e)}>
+          <DeleteIconContainer>
+            ×
+          </DeleteIconContainer>
+        </DeleteButton>
+        <CompleteButton onClick={(e) => handleButtonClick(onComplete, e)}>
+          <CompleteIconContainer>
+            ✓
+          </CompleteIconContainer>
+        </CompleteButton>
       </ButtonGroup>
     </TaskContainer>
   );

@@ -37,11 +37,53 @@ export const ButtonGroup = styled.div`
 `;
 
 export const Button = styled.button`
-  margin-left: 10px;
   padding: 5px;
   color: white;
   border: none;
-  border-radius: 4px;
   cursor: pointer;
-  width: 30px;
+  width: 44px;
+  height: 48px;
+`;
+
+export const CompleteButton = styled.button`
+  background-color: #5de290;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+`;
+
+export const DeleteButton = styled.button`
+  background-color: #e34f4f;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+`;
+
+export const IconContainer = styled.div`
+  background-color: white;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+`;
+
+export const CompleteIconContainer = styled(IconContainer)`
+  color: #5de290;
+`;
+
+export const DeleteIconContainer = styled(IconContainer)`
+  color: #e34f4f;
 `;
