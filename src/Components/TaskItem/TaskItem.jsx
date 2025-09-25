@@ -1,6 +1,6 @@
 // TaskItem.jsx
 import React, { useState } from 'react';
-import { Tooltip, TaskContainer, Button } from './styles';
+import { Tooltip, TaskContainer, Button, Checkbox } from './styles';
 
 const TaskItem = ({ task, onComplete, onDelete }) => {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -13,7 +13,7 @@ const TaskItem = ({ task, onComplete, onDelete }) => {
   return (
     <TaskContainer onClick={handleClick}>
       {showTooltip && <Tooltip>Edit Task</Tooltip>}
-      <input type="checkbox" checked={task.completed} onChange={onComplete} />
+      <Checkbox type="checkbox" checked={task.completed} onChange={onComplete} />
       <span
         style={{ textDecoration: task.completed ? 'line-through' : 'none' }}
       >

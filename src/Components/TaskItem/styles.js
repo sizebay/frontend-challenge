@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const TaskContainer = styled.div`
   display: flex;
@@ -6,6 +6,15 @@ export const TaskContainer = styled.div`
   justify-content: space-between;
   margin: 10px 0;
   position: relative;
+  background: #f4f4f4;
+  height: 48px;
+  color: #848484;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+`;
+
+export const Checkbox = styled.input`
+  visibility: hidden;
 `;
 
 export const Tooltip = styled.div`
