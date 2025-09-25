@@ -8,7 +8,8 @@ import {
   CompleteButton, 
   DeleteButton, 
   CompleteIconContainer, 
-  DeleteIconContainer 
+  DeleteIconContainer,
+  EditInput 
 } from './styles';
 
 const TaskItem = ({ task, onComplete, onDelete, onEdit }) => {
@@ -64,21 +65,13 @@ const TaskItem = ({ task, onComplete, onDelete, onEdit }) => {
       <Checkbox type="checkbox" checked={task.completed} onChange={onComplete} />
       
       {isEditing ? (
-        <input
+        <EditInput
           type="text"
           value={editText}
           onChange={(e) => setEditText(e.target.value)}
           onBlur={handleEditSave}
           onKeyDown={handleKeyPress}
           autoFocus
-          style={{
-            flex: 1,
-            border: '2px solid #5bc0de',
-            borderRadius: '4px',
-            padding: '8px',
-            fontSize: '14px',
-            outline: 'none'
-          }}
         />
       ) : (
         <span

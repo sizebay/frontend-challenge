@@ -105,3 +105,15 @@ export const CompleteIconContainer = styled(IconContainer)`
 export const DeleteIconContainer = styled(IconContainer)`
   color: #e34f4f;
 `;
+
+export const EditInput = styled.input`
+  flex: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+  outline: none !important;
+  color: inherit;
+  font-family: inherit;
+`;

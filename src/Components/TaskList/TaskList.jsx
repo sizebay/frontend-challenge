@@ -43,6 +43,14 @@ const TaskList = ({ setProgress }) => {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
   };
 
+  const editTask = (taskId, newText) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId ? { ...task, text: newText } : task,
+      ),
+    );
+  };
+
   const filteredTasks = tasks.filter((task) => {
     const matchesSearch =
       task.text && task.text.toLowerCase().includes(searchTerm.toLowerCase());
@@ -69,6 +77,7 @@ const TaskList = ({ setProgress }) => {
             task={task}
             onComplete={() => completeTask(task.id)}
             onDelete={() => deleteTask(task.id)}
+            onEdit={editTask}
           />
         ))}
     </Container>
