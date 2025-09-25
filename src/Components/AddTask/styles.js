@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const InputContainer = styled.div`
   display: flex;
@@ -17,6 +17,12 @@ export const Input = styled.input`
   padding: 0;
   outline: none;
   padding-left: 16px;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    height: 48px;
+    padding-left: 12px;
+  }
 `;
 
 export const AddButton = styled.button`
@@ -30,6 +36,11 @@ export const AddButton = styled.button`
   justify-content: center;
   align-items: center;
   outline: none;
+
+  @media (max-width: 480px) {
+    width: 44px;
+    height: 48px;
+  }
 `;
 
 export const IconContainer = styled.div`
@@ -42,4 +53,10 @@ export const IconContainer = styled.div`
   align-items: center;
   color: #5bc0de;
   font-size: 13px;
+
+  @media (max-width: 480px) {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
 `;

@@ -4,13 +4,19 @@ export const TaskContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 10px 0;
+  margin-top: 8px;
   position: relative;
   background: #f4f4f4;
   height: 48px;
   color: #848484;
   border: 1px solid #dbdbdb;
   border-radius: 4px;
+
+  @media (max-width: 480px) {
+    margin: 8px 0;
+    min-height: 44px;
+    height: auto;
+  }
 `;
 
 export const Checkbox = styled.input`
@@ -32,6 +38,7 @@ export const Tooltip = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 12px;
 
   &::before {
     content: "";
@@ -44,6 +51,14 @@ export const Tooltip = styled.div`
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
     border-bottom: 8px solid #848484;
+  }
+
+  @media (max-width: 480px) {
+    width: 70px;
+    height: 40px;
+    font-size: 10px;
+    padding: 3px;
+    top: 45px;
   }
 `;
 
@@ -73,6 +88,12 @@ export const CompleteButton = styled.button`
   justify-content: center;
   align-items: center;
   outline: none;
+
+  @media (max-width: 480px) {
+    width: 40px;
+    min-height: 44px;
+    height: 100%;
+  }
 `;
 
 export const DeleteButton = styled.button`
@@ -85,6 +106,12 @@ export const DeleteButton = styled.button`
   justify-content: center;
   align-items: center;
   outline: none;
+
+  @media (max-width: 480px) {
+    width: 40px;
+    min-height: 44px;
+    height: 100%;
+  }
 `;
 
 export const IconContainer = styled.div`
@@ -96,6 +123,12 @@ export const IconContainer = styled.div`
   justify-content: center;
   align-items: center;
   font-size: 25px;
+
+  @media (max-width: 480px) {
+    width: 22px;
+    height: 22px;
+    font-size: 20px;
+  }
 `;
 
 export const CompleteIconContainer = styled(IconContainer)`
@@ -116,4 +149,9 @@ export const EditInput = styled.input`
   outline: none !important;
   color: inherit;
   font-family: inherit;
+
+  @media (max-width: 480px) {
+    padding: 6px;
+    font-size: 13px;
+  }
 `;
