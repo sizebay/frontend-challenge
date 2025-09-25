@@ -1,10 +1,10 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
 `;
 
 export const DateInfo = styled.div`
@@ -18,6 +18,16 @@ export const Day = styled.div`
   font-weight: 500;
   color: #848484;
   margin-right: 10px;
+
+  @media (max-width: 768px) {
+    font-size: 40px;
+    margin-right: 8px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 32px;
+    margin-right: 5px;
+  }
 `;
 
 export const MonthYear = styled.div`
@@ -30,6 +40,14 @@ export const Month = styled.div`
   font-size: 24px;
   font-weight: 400;
   color: #848484;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 16px;
+  }
 `;
 
 export const Year = styled.div`
@@ -37,9 +55,25 @@ export const Year = styled.div`
   font-weight: 100;
   color: #848484;
   font-family: Roboto, Light;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 16px;
+  }
 `;
 
 export const WeekDay = styled.div`
   font-size: 24px;
   color: #848484;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 16px;
+  }
 `;
