@@ -29,6 +29,13 @@ export const Tooltip = styled.div`
   z-index: 1;
 `;
 
+export const ButtonGroup = styled.div`
+  display: flex;
+  opacity: ${(props) => (props.show ? "1" : "0")};
+  visibility: ${(props) => (props.show ? "visible" : "hidden")};
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+`;
+
 export const Button = styled.button`
   margin-left: 10px;
   padding: 5px;
