@@ -4,7 +4,7 @@ export const TaskContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 10px 0;
+  margin-top: 8px;
   position: relative;
   background: #f4f4f4;
   height: 48px;
@@ -16,7 +16,6 @@ export const TaskContainer = styled.div`
     margin: 8px 0;
     min-height: 44px;
     height: auto;
-    padding: 8px 0;
   }
 `;
 

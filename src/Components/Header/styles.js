@@ -25,7 +25,7 @@ export const Day = styled.div`
   }
 
   @media (max-width: 480px) {
-    font-size: 32px;
+    font-size: 60px;
     margin-right: 5px;
   }
 `;
@@ -46,7 +46,7 @@ export const Month = styled.div`
   }
 
   @media (max-width: 480px) {
-    font-size: 16px;
+    font-size: 24px;
   }
 `;
 
@@ -61,7 +61,7 @@ export const Year = styled.div`
   }
 
   @media (max-width: 480px) {
-    font-size: 16px;
+    font-size: 24px;
   }
 `;
 
@@ -74,6 +74,6 @@ export const WeekDay = styled.div`
   }
 
   @media (max-width: 480px) {
-    font-size: 16px;
+    font-size: 24px;
   }
 `;

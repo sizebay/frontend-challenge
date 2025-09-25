@@ -8,7 +8,7 @@ export const ProgressContainer = styled.div`
   margin: 20px 0;
 
   @media (max-width: 480px) {
-    height: 20px;
+    height: 24px;
     margin: 15px 0;
   }
 `;

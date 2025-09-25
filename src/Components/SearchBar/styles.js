@@ -33,7 +33,7 @@ export const SearchInput = styled.input`
   @media (max-width: 480px) {
     padding-left: 10px;
     padding-right: 30px;
-    height: 36px;
+    height: 48px;
   }
 `;
 

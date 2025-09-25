@@ -10,7 +10,9 @@ export const FilterContainer = styled.div`
   }
 
   @media (max-width: 480px) {
-    justify-content: center;
+    justify-content: right;
+    margin-bottom: 10px;
+    margin-top: -10px;
   }
 `;
 
@@ -26,6 +28,7 @@ export const FilterButton = styled.button`
   height: 40px;
   padding: 8px 16px;
   white-space: nowrap;
+  color: #848484;
 
   svg {
     margin-right: 5px;

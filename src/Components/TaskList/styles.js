@@ -14,7 +14,7 @@ export const FilterContainer = styled.div`
   gap: 10px;
 
   @media (max-width: 768px) {
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: stretch;
   }
 

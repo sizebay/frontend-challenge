@@ -20,7 +20,7 @@ export const Input = styled.input`
 
   @media (max-width: 480px) {
     font-size: 14px;
-    height: 44px;
+    height: 48px;
     padding-left: 12px;
   }
 `;
@@ -39,7 +39,7 @@ export const AddButton = styled.button`
 
   @media (max-width: 480px) {
     width: 44px;
-    height: 46px;
+    height: 48px;
   }
 `;
 
