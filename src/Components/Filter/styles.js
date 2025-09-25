@@ -20,8 +20,8 @@ export const FilterButton = styled.button`
   margin-right: 10px;
   padding: 10px;
   background-color: transparent;
-  border: 1px solid ${({ active }) => (active ? "#5bc0de" : "#ccc")};
-  color: ${({ active }) => (active ? "#5bc0de" : "black")};
+  border: 1px solid ${({ active }) => (active ? "#5bc0de !important" : "#ccc")};
+  color: ${({ active }) => (active ? "#5bc0de !important" : "black")};
   cursor: pointer;
   border-radius: 25px;
   transition: border-color 0.3s;

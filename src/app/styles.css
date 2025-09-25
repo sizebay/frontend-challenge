@@ -15,7 +15,7 @@ body {
 
 .App {
   background-color: white;
-  min-width: 800px;
+  width: 800px;
   min-height: 650px;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -44,13 +44,16 @@ body {
 
 @media (max-width: 480px) {
   body {
+    align-items: flex-start;
     padding: 0;
   }
 
   .App {
-    width: 95vw;
-    margin: 1em;
+    width: 95vw !important;
+    border-radius: 0;
     min-height: 95vh;
     box-shadow: none;
+    margin: 1em;
+    border-radius: 4px;
   }
 }
