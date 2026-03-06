@@ -1,67 +1,77 @@
-# 📝 To-Do List - Sizebay Frontend Challenge
+# Sizebay Frontend Challenge - Todo List
 
-Uma aplicação web de lista de tarefas (To-Do List) desenvolvida como parte do desafio frontend da Sizebay para nível júnior.
+Aplicação de lista de tarefas desenvolvida como parte do desafio técnico frontend da Sizebay.
 
-## 🚀 Demo
+## 🚀 Como Executar
 
-🔗 **[Ver aplicação em produção](https://frontend-challenge-kappa-khaki.vercel.app/)**
+```bash
+# Instalar dependências
+pnpm install
 
-## 📋 Sobre o Projeto
+# Iniciar aplicação
+pnpm start
 
-- ✅ Adicionar novas tarefas
-- ✅ Visualizar lista de tarefas
-- ✅ Marcar tarefas como concluídas
-- ✅ Remover tarefas
-- ✅ Editar tarefas existentes
-- ✅ Acompanhar progresso geral
-- ✅ Interface responsiva para mobile
-- ✅ Filtros por status (Todas, Ativas, Concluídas)
-- ✅ Busca por texto
+# Executar testes
+pnpm test
 
-## 🛠️ Tecnologias Utilizadas
+# Iniciar Storybook
+pnpm storybook
+```
 
-- **React.js** - Biblioteca JavaScript com Hooks
-- **Styled Components** - CSS-in-JS para estilização
+## 🛠️ Tecnologias
+
+- **React 19.2** + **TypeScript 5.9**
+- **Tailwind CSS 4.2** - Estilização
+- **Jest 30.2** + **React Testing Library 16.3** - Testes (84% coverage)
+- **Storybook 10.2** - Documentação de componentes
+- **Vite 7.3** - Build tool
 - **PNPM** - Gerenciador de pacotes
-- **Vite** - Build tool e servidor de desenvolvimento
-- **React Icons** - Ícones
-- **Date-fns** - Manipulação de datas
 
-## 📦 Como Executar o Projeto
+## 📁 Estrutura
 
-### Pré-requisitos
+```
+src/
+  components/          # Componentes React
+    ComponentName/
+      index.tsx
+      ComponentName.test.tsx
+      ComponentName.stories.tsx
+  contexts/            # Context API
+  hooks/               # Custom Hooks
+  utils/               # Funções utilitárias
+  types/               # Definições de tipos
+```
 
-- Node.js 18.20.4 ou superior
-- PNPM (ou use `mise` para gerenciamento automático de versões)
+## ✅ Funcionalidades
 
-### Instalação
+- ✅ CRUD completo de tarefas
+- ✅ Filtros (All, Active, Completed)
+- ✅ Busca em tempo real
+- ✅ Persistência em localStorage
+- ✅ Barra de progresso com confete ao 100%
+- ✅ Design responsivo (mobile 341px + desktop 800px)
+- ✅ Double-click para editar
+- ✅ Skeleton loading states
+- ✅ Error Boundary
+- ✅ Acessibilidade (ARIA labels)
 
-1. **Clone o repositório:**
+## 🧪 Testes
 
-   ```bash
-   git clone https://github.com/AllanMicuanski/frontend-challenge.git
-   cd frontend-challenge
-   ```
+- **133 testes** implementados
+- **84% de cobertura** (statements, branches, functions, lines)
+- Cobertura completa de componentes, contexts e utils
 
-2. **Configure a versão do Node.js (opcional - se tiver mise instalado):**
+## 📚 Documentação
 
-   ```bash
-   mise install
-   ```
+- **10 componentes** documentados no Storybook
+- Múltiplas variações e estados por componente
+- Controles interativos para testar props
 
-3. **Instale as dependências:**
+## 🔗 Links
 
-   ```bash
-   pnpm install
-   ```
+- [Design UI/UX](https://xd.adobe.com/view/1dd85ae3-466a-46b4-8d38-f1c054d42ef4-488b/)
+- [Especificação Completa](./mid-level.md)
 
-4. **Inicie o servidor de desenvolvimento:**
+---
 
-   ```bash
-   pnpm run dev
-   ```
-
-5. **Acesse a aplicação:**
-   ```
-   http://localhost:5173
-   ```
+**Desenvolvido por Allan Micuanski para o desafio técnico da Sizebay**

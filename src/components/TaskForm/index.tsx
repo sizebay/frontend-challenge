@@ -1,0 +1,68 @@
+import React, { useState } from 'react';
+
+/**
+ * Props for TaskForm component
+ * @property {(title: string) => void} onSubmit - Callback when form is submitted with task title
+ */
+interface TaskFormProps {
+  onSubmit: (title: string) => void;
+}
+
+/**
+ * TaskForm component - Input form for creating new tasks
+ * Clears input after successful submission, validates non-empty titles
+ */
+export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
+  const [title, setTitle] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (title.trim()) {
+      onSubmit(title.trim());
+      setTitle('');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="relative w-[309px] md:w-[680px]" role="form" aria-label="Add new task">
+      <div className="flex">
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Add new item…"
+          aria-label="New task title"
+          aria-required="true"
+          className="flex-1 h-[48px] px-4 bg-[#F7F7F7] border border-[#DBDBDB] rounded-l-[4px] 
+                     text-[14px] leading-[19px] font-normal text-[#555555] placeholder:text-[#848484] placeholder:opacity-50
+                     focus:outline-none focus:bg-[#F7F7F7] focus:border-[#DBDBDB] transition-colors"
+        />
+        <button
+          type="submit"
+          disabled={!title.trim()}
+          className="w-[44px] h-[48px] bg-[#4DA6B3] rounded-r-[4px] opacity-50
+                     flex items-center justify-center hover:opacity-100 transition-opacity
+                     focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          aria-label="Add task"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" stroke="white" strokeWidth="2" />
+            <path
+              d="M12 7V17M7 12H17"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </form>
+  );
+};

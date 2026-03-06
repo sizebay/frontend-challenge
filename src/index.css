@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+@theme {
+  /* Project Colors - Sizebay Challenge */
+  --color-white: #ffffff;
+  --color-gray-dark: #555555;
+  --color-gray-medium: #848484;
+  --color-gray-light: #dbdbdb;
+  --color-gray-lighter: #f7f7f8;
+  --color-primary: #4da6b3;
+  --color-border: #e4e4e4;
+  --color-success: #5de290;
+  --color-danger: #e34f4f;
+
+  /* Semantic Colors */
+  --color-background: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-text-primary: #555555;
+  --color-text-secondary: #848484;
+
+  /* Typography - Roboto Only */
+  --font-family-base: "Roboto", sans-serif;
+
+  /* Font Sizes with Line Heights */
+  --font-96: 96px;
+  --line-96: 127px;
+
+  --font-60: 60px;
+  --line-60: 79px;
+
+  --font-48: 48px;
+  --line-48: 63px;
+
+  --font-34: 34px;
+  --line-34: 45px;
+
+  --font-24: 24px;
+  --line-24: 32px;
+  --line-24-alt: 26px;
+
+  --font-20: 20px;
+  --line-20: 26px;
+
+  --font-16: 16px;
+  --line-16: 21px;
+
+  --font-14: 14px;
+  --line-14: 19px;
+
+  /* Font Weights */
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2rem; /* 32px */
+
+  /* Border Radius */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
+}
+
+@layer base {
+  body {
+    font-family: var(--font-family-base);
+    color: var(--color-text-primary);
+  }
+
+  /* Custom scrollbar styling */
+  .overflow-y-auto::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-track {
+    background: #e4e4e4;
+    border-radius: 9px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #848484;
+    border-radius: 9px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+  }
+
+  /* Confetti animation */
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(320px)
+        translateX(calc((var(--random-x, 0) - 0.5) * 100px)) rotate(720deg)
+        scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  .animate-confetti-fall {
+    animation: confetti-fall ease-in forwards;
+    --random-x: 0.5;
+  }
+
+  /* Variações de movimento lateral */
+  .animate-confetti-fall:nth-child(3n) {
+    --random-x: 0.3;
+  }
+
+  .animate-confetti-fall:nth-child(3n + 1) {
+    --random-x: 0.7;
+  }
+
+  .animate-confetti-fall:nth-child(3n + 2) {
+    --random-x: 0.5;
+  }
+}
