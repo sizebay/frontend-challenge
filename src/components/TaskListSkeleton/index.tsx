@@ -14,10 +14,10 @@ export const TaskListSkeleton: React.FC = () => {
       {[1, 2, 3].map((index) => (
         <div
           key={index}
-          className="h-[48px] w-full bg-[#F4F4F4] border border-[#DBDBDB] animate-pulse"
+          className="h-[48px] w-full bg-gray-50 border border-gray-light animate-pulse"
         >
           <div className="flex items-center h-full px-4">
-            <div className="flex-1 h-[16px] bg-[#E4E4E4] rounded-[2px]" style={{ width: `${60 + (index * 10)}%` }} />
+            <div className="flex-1 h-[16px] bg-border rounded-[2px]" style={{ width: `${60 + (index * 10)}%` }} />
           </div>
         </div>
       ))}

@@ -59,7 +59,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               </p>
               <button
                 onClick={() => window.location.reload()}
-                className="px-6 py-3 bg-[#4DA6B3] text-white text-[14px] rounded-[4px] hover:opacity-80 transition-opacity"
+                className="px-6 py-3 bg-primary text-white text-[14px] rounded-[4px] hover:opacity-80 transition-opacity"
               >
                 Refresh Page
               </button>
@@ -68,7 +68,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                   <summary className="text-[14px] text-[#848484] cursor-pointer mb-2">
                     Error Details (Development Only)
                   </summary>
-                  <pre className="text-[12px] text-[#E34F4F] bg-[#F7F7F7] p-4 rounded-[4px] overflow-auto max-h-[200px]">
+                  <pre className="text-[12px] text-danger bg-gray-lighter p-4 rounded-[4px] overflow-auto max-h-[200px]">
                     {this.state.error.message}
                     {'\n\n'}
                     {this.state.error.stack}

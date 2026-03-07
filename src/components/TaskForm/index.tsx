@@ -39,15 +39,15 @@ export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
           placeholder="Add new item…"
           aria-label="New task title"
           aria-required="true"
-          className="flex-1 h-[48px] px-4 bg-[#F7F7F7] border border-[#DBDBDB] rounded-l-[4px] 
-                     text-[14px] leading-[19px] font-normal text-[#555555] placeholder:text-[#848484] placeholder:opacity-50
-                     focus:outline-none focus:bg-[#F7F7F7] focus:border-[#DBDBDB] transition-colors"
+          className="flex-1 h-[48px] px-4 bg-gray-lighter border border-gray-light rounded-l-[4px] 
+                     text-[14px] leading-[19px] font-normal text-text-primary placeholder:text-text-secondary placeholder:opacity-50
+                     focus:outline-none focus:bg-gray-lighter focus:border-gray-light transition-colors"
         />
         <button
           type="submit"
           disabled={!title.trim()}
           className={clsx(
-            "w-[44px] h-[48px] bg-[#4DA6B3] rounded-r-[4px]",
+            "w-[44px] h-[48px] bg-primary rounded-r-[4px]",
             "flex items-center justify-center transition-opacity",
             "focus:outline-none disabled:cursor-not-allowed",
             title.trim() ? "opacity-100 cursor-pointer" : "opacity-50 cursor-not-allowed"
@@ -66,7 +66,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
 
             <path
               d="M12 7V17M7 12H17"
-              stroke="#4DA6B3"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
             />

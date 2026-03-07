@@ -47,10 +47,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({ completed, total }) =>
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuetext={`${completed} of ${total} tasks completed (${Math.round(percentage)}%)`}
-        className="w-[309px] md:w-[680px] h-[24px] bg-[#E4E4E4] rounded-[4px] overflow-hidden"
+        className="w-[309px] md:w-[680px] h-[24px] bg-border rounded-[4px] overflow-hidden"
       >
         <div
-          className="h-full bg-[#5DE290] transition-all duration-300 ease-out rounded-[4px]"
+          className="h-full bg-success transition-all duration-300 ease-out rounded-[4px]"
           style={{ width: `${percentage}%` }}
         />
       </div>

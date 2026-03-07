@@ -18,9 +18,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-[40px] px-4 pr-12 bg-white border border-[#DBDBDB] rounded-[4px]
-                   text-[14px] leading-[19px] text-[#848484] placeholder:text-[#848484]
-                   focus:outline-none focus:border-[#4DA6B3] transition-colors"
+        className="w-full h-[40px] px-4 pr-12 bg-white border border-gray-light rounded-[4px]
+                   text-[14px] leading-[19px] text-text-secondary placeholder:text-text-secondary
+                   focus:outline-none focus:border-primary transition-colors"
       />
       <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
         <svg

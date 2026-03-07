@@ -35,9 +35,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="search items"
           aria-label="Search tasks"
-          className="w-full h-full px-4 pr-12 bg-[#FFFFFF] border border-[#DBDBDB] rounded-[4px]
-                     text-[14px] leading-[19px] font-normal text-[#848484] placeholder:text-[#848484]
-                     focus:outline-none focus:border-[#4DA6B3] transition-colors"
+          className="w-full h-full px-4 pr-12 bg-white border border-gray-light rounded-[4px]
+                     text-[14px] leading-[19px] font-normal text-text-secondary placeholder:text-text-secondary
+                     focus:outline-none focus:border-primary transition-colors"
         />
         <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
           <svg
@@ -63,13 +63,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           aria-label="Show completed tasks only"
           className={`w-[64px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2 cursor-pointer
             ${currentFilter === 'completed'
-              ? 'text-[#4DA6B3] bg-[#F7F7F8] border border-[#4DA6B3]'
-              : 'bg-[#FFFFFF] text-[#848484] border border-[#DBDBDB] hover:text-[#4DA6B3]'
+              ? 'text-primary bg-gray-lighter border border-primary'
+              : 'bg-white text-text-secondary border border-gray-light hover:text-primary'
             }`}
         >
           {currentFilter === 'completed' && (
             <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M1 4.5L4.5 8L11 1" stroke="#4DA6B3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M1 4.5L4.5 8L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           )}
           Done
@@ -80,13 +80,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           aria-label="Show pending tasks only"
           className={`w-[83px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2 cursor-pointer
             ${currentFilter === 'active'
-              ? 'text-[#4DA6B3] bg-[#F7F7F8] border border-[#4DA6B3]'
-              : 'bg-[#FFFFFF] text-[#848484] border border-[#DBDBDB] hover:text-[#4DA6B3]'
+              ? 'text-primary bg-gray-lighter border border-primary'
+              : 'bg-white text-text-secondary border border-gray-light hover:text-primary'
             }`}
         >
           {currentFilter === 'active' && (
             <svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M1 4.5L4.5 8L11 1" stroke="#4DA6B3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M1 4.5L4.5 8L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           )}
           Pending

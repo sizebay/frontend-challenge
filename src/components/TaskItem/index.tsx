@@ -90,8 +90,8 @@ export const TaskItem: React.FC<TaskItemProps> = ({
       role="listitem"
       aria-label={`Task: ${task.title}${task.completed ? " (completed)" : ""}`}
       className={clsx(
-        "relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-[#DBDBDB] rounded-r-[4px]",
-        isSelected ? "bg-[#FFFFFF]" : "bg-[#F4F4F4]"
+        "relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-gray-light rounded-r-[4px]",
+        isSelected ? "bg-white" : "bg-gray-50"
       )}
       onClick={handleClick}
     >
@@ -104,7 +104,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
             onBlur={handleUpdate}
             onKeyDown={handleKeyDown}
             aria-label="Edit task title"
-            className="flex-1 px-4 border border-[#4DA6B3] text-[14px] leading-[19px] font-normal text-[#555555] focus:outline-none h-full"
+            className="flex-1 px-4 border border-primary text-[14px] leading-[19px] font-normal text-text-primary focus:outline-none h-full"
             autoFocus
           />
           <div className="flex absolute right-0 top-0 h-full">
@@ -113,19 +113,21 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                 e.stopPropagation();
                 onDelete(task.id);
               }}
-              className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer  transition-colors"
+              className="w-[44px] h-full bg-danger flex items-center justify-center cursor-pointer  transition-colors"
               aria-label={`Delete task: ${task.title}`}
             >
               <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
-                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
               >
+                <circle cx="12" cy="12" r="10" fill="white" />
+
                 <path
-                  d="M5 12H19"
-                  stroke="white"
+                  d="M9 12H15"
+                  stroke="#E34F4F"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -136,7 +138,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                 e.stopPropagation();
                 onToggle(task.id);
               }}
-              className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
+              className="w-[44px] h-full bg-success flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
               aria-label={
                 task.completed
                   ? `Mark task as incomplete: ${task.title}`
@@ -147,15 +149,18 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
-                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
               >
+                <circle cx="12" cy="12" r="10" fill="white" />
+
                 <path
-                  d="M5 12L10 17L20 7"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  d="M8 12.5L11.2 15.5L16.5 9"
+                  stroke="#5DE290"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
                 />
               </svg>
             </button>
@@ -165,7 +170,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
         <>
           <span
             className={clsx(
-              "flex-1 px-4 text-[14px] leading-[19px] font-normal cursor-pointer text-[#848484]",
+              "flex-1 px-4 text-[14px] leading-[19px] font-normal cursor-pointer text-text-secondary",
               task.completed && "line-through"
             )}
             onDoubleClick={handleDoubleClick}
@@ -183,7 +188,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                   e.stopPropagation();
                   onDelete(task.id);
                 }}
-                className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer  transition-colors"
+                className="w-[44px] h-full bg-danger flex items-center justify-center cursor-pointer  transition-colors"
                 aria-label={`Delete task: ${task.title}`}
               >
                 <svg
@@ -208,7 +213,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
                   e.stopPropagation();
                   onToggle(task.id);
                 }}
-                className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
+                className="w-[44px] h-full bg-success flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
                 aria-label={
                   task.completed
                     ? `Mark task as incomplete: ${task.title}`
@@ -249,12 +254,12 @@ export const TaskItem: React.FC<TaskItemProps> = ({
               left: `${tooltipPosition.left}px`,
             }}
           >
-            <div className="relative w-[86px] h-[50px] bg-[#848484] rounded-[4px] flex items-center justify-center">
+            <div className="relative w-[86px] h-[50px] bg-gray-medium rounded-[4px] flex items-center justify-center">
               <span className="text-[14px] leading-[19px] font-normal text-white">
                 Edit task
               </span>
               {/* Pontinha do balão */}
-              <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[7px] border-b-[#848484]"></div>
+              <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[7px] border-b-gray-medium"></div>
             </div>
           </div>,
           document.body,
