@@ -1,6 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { COLORS, ANIMATION } from '../../constants';
 
+/**
+ * Confetti component - Celebration animation triggered at 100% completion.
+ * 
+ * Displays 50 animated confetti pieces with:
+ * - Random colors from brand palette
+ * - Random sizes (6-14px)
+ * - Random positions across viewport width
+ * - Random fall speeds and delays
+ * - Three shapes: squares, circles, rectangles
+ * 
+ * Auto-hides after 3 seconds. Covers full viewport with overflow visible.
+ * 
+ * @param {boolean} show - Controls confetti visibility and animation trigger
+ */
 interface ConfettiProps {
   show: boolean;
 }
