@@ -8,13 +8,22 @@ Aplicação de lista de tarefas desenvolvida como parte do desafio técnico fron
 # Instalar dependências
 pnpm install
 
-# Iniciar aplicação
+# Iniciar aplicação em desenvolvimento
 pnpm start
 
-# Executar testes
+# Build de produção
+pnpm build
+
+# Executar testes unitários
 pnpm test
 
-# Iniciar Storybook
+# Executar testes E2E
+pnpm test:e2e
+
+# Executar testes E2E em modo interativo
+pnpm test:e2e:ui
+
+# Executar Storybook
 pnpm storybook
 ```
 
@@ -23,7 +32,8 @@ pnpm storybook
 - **React 19.2** + **TypeScript 5.9**
 - **Tailwind CSS 4.2** - Estilização com design tokens
 - **clsx 2.1.1** - Composição dinâmica de classes
-- **Jest 30.2** + **React Testing Library 16.3** - Testes (84% coverage)
+- **Jest 30.2** + **React Testing Library 16.3** - Testes unitários e de integração
+- **Playwright 1.58** - Testes E2E com browser real
 - **Storybook 10.2** - Documentação de componentes
 - **Vite 7.3** - Build tool
 - **PNPM** - Gerenciador de pacotes
@@ -34,39 +44,69 @@ pnpm storybook
 src/
   components/          # Componentes React
     ComponentName/
-      index.tsx
-      ComponentName.test.tsx
-      ComponentName.stories.tsx
-  contexts/            # Context API
+      index.tsx              # Implementação
+      ComponentName.test.tsx # Testes unitários
+      ComponentName.stories.tsx # Documentação Storybook
+  contexts/            # Context API (gerenciamento de estado)
   hooks/               # Custom Hooks
   utils/               # Funções utilitárias
-  types/               # Definições de tipos
+  types/               # Definições de tipos TypeScript
+  constants/           # Design tokens e valores fixos
+e2e/                   # Testes end-to-end (Playwright)
 ```
 
 ## ✅ Funcionalidades
 
 - ✅ CRUD completo de tarefas
-- ✅ Filtros (All, Active, Completed)
+- ✅ Filtros (All, Active, Completed) com toggle
 - ✅ Busca em tempo real
 - ✅ Persistência em localStorage
 - ✅ Barra de progresso com confete ao 100%
 - ✅ Design responsivo (mobile 341px + desktop 800px)
-- ✅ Double-click para editar
+- ✅ Edição inline (double-click)
 - ✅ Skeleton loading states
 - ✅ Error Boundary
-- ✅ Acessibilidade (ARIA labels)
+- ✅ Acessibilidade completa (ARIA labels, keyboard navigation)
 
-## 🧪 Testes
+## 🧪 Estratégia de Testes
 
-- **133 testes** implementados
-- **84% de cobertura** (statements, branches, functions, lines)
-- Cobertura completa de componentes, contexts e utils
+### **E2E Tests (Playwright)**
+
+Validam fluxos completos de usuário em browser real:
+
+- ✅ Adicionar e completar tarefas
+- ✅ Filtrar por status (completed/active)
+- ✅ Buscar tarefas
+- ✅ Editar título
+- ✅ Deletar tarefas
+- ✅ Validar input vazio
+- ✅ Persistência após reload
+
+### **Unit Tests (Jest + RTL)**
+
+Focam em comportamento e acessibilidade, não implementação:
+
+- ✅ Lógica de estado (TaskContext)
+- ✅ Validações de formulário (TaskForm)
+- ✅ Atributos ARIA (ProgressBar)
+- ✅ Utils de storage (localStorage)
+- ✅ Custom hooks (useTaskEdit)
+
+**Comandos:**
+
+```bash
+pnpm test              # Unit tests
+pnpm test:e2e          # E2E tests headless
+pnpm test:e2e:ui       # E2E tests interactive
+pnpm test:coverage     # Coverage report
+```
 
 ## 📚 Documentação
 
 - **10 componentes** documentados no Storybook
 - Múltiplas variações e estados por componente
 - Controles interativos para testar props
+- Acessível em: `http://localhost:6006` (após `pnpm storybook`)
 
 ## 🔗 Links
 
