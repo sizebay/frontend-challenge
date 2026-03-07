@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import type { Task } from '../../types';
 import  { TaskItem } from '../TaskItem';
 import type { TaskFilter } from '../../types/task';
@@ -13,7 +13,6 @@ import type { TaskFilter } from '../../types/task';
  * @property {TaskFilter} [currentFilter] - Optional current filter state
  * @property {string} [searchValue] - Optional current search value
  * @property {() => void} [onClearSearch] - Optional callback to clear search
- * @property {(callback: () => void) => void} [onDeselectAll] - Optional callback to register deselection handler
  */
 interface TaskListProps {
   tasks: Task[];
@@ -24,7 +23,6 @@ interface TaskListProps {
   currentFilter?: TaskFilter;
   searchValue?: string;
   onClearSearch?: () => void;
-  onDeselectAll?: (callback: () => void) => void;
 }
 
 export const TaskList: React.FC<TaskListProps> = ({ 
@@ -35,17 +33,20 @@ export const TaskList: React.FC<TaskListProps> = ({
   onClearFilter, 
   currentFilter,
   searchValue,
-  onClearSearch,
-  onDeselectAll
+  onClearSearch
 }) => {
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const prevFilterRef = useRef<TaskFilter | undefined>(currentFilter);
+  const prevSearchRef = useRef<string | undefined>(searchValue);
   
-  // Registra função de desselecionar para uso externo
-  React.useEffect(() => {
-    if (onDeselectAll) {
-      onDeselectAll(() => setSelectedTaskId(null));
+  // Deselect when filter or search changes
+  useEffect(() => {
+    if (prevFilterRef.current !== currentFilter || prevSearchRef.current !== searchValue) {
+      setSelectedTaskId(null);
+      prevFilterRef.current = currentFilter;
+      prevSearchRef.current = searchValue;
     }
-  }, [onDeselectAll]);
+  }, [currentFilter, searchValue]);
   
   // Mensagem para busca sem resultados
   if (tasks.length === 0 && searchValue && searchValue.trim()) {

@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { Modal } from "./components/Modal";
 import { Header } from "./components/Header";
 import { ProgressBar } from "./components/ProgressBar";
@@ -12,28 +11,8 @@ import { useTaskContext } from "./hooks/useTaskContext";
 
 function TodoApp() {
   const { tasks, addTask, toggleTask, updateTask, deleteTask, filter, setFilter, searchValue, setSearchValue, filteredTasks, isLoading } = useTaskContext();
-  const [clearSelection, setClearSelection] = useState<(() => void) | null>(null);
 
   const completedCount = tasks.filter(task => task.completed).length;
-
-  // Limpa seleção ao trocar filtros
-  React.useEffect(() => {
-    if (clearSelection) {
-      clearSelection();
-    }
-  }, [filter, clearSelection]);
-
-  // Limpa seleção ao buscar
-  React.useEffect(() => {
-    if (searchValue && clearSelection) {
-      clearSelection();
-    }
-  }, [searchValue, clearSelection]);
-
-  // Callback estável para desselecionar
-  const handleDeselectAll = React.useCallback((callback: () => void) => {
-    setClearSelection(() => callback);
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#555555] flex items-center justify-center p-4">
@@ -62,7 +41,6 @@ function TodoApp() {
                   currentFilter={filter}
                   searchValue={searchValue}
                   onClearSearch={() => setSearchValue('')}
-                  onDeselectAll={handleDeselectAll}
                 />
               )}
             </div>
