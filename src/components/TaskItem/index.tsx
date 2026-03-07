@@ -100,7 +100,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                 e.stopPropagation();
                 onDelete(task.id);
               }}
-              className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center"
+              className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer hover:bg-[#d64545] transition-colors"
               aria-label={`Delete task: ${task.title}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -112,7 +112,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                 e.stopPropagation();
                 onToggle(task.id);
               }}
-              className="w-[44px] h-full bg-[#5DE290] rounded-r-[4px] flex items-center justify-center"
+              className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer hover:bg-[#4fd181] transition-colors"
               aria-label={task.completed ? `Mark task as incomplete: ${task.title}` : `Mark task as complete: ${task.title}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -142,7 +142,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                   e.stopPropagation();
                   onDelete(task.id);
                 }}
-                className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center"
+                className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer hover:bg-[#d64545] transition-colors"
                 aria-label={`Delete task: ${task.title}`}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -154,7 +154,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                   e.stopPropagation();
                   onToggle(task.id);
                 }}
-                className="w-[44px] h-full bg-[#5DE290] rounded-r-[4px] flex items-center justify-center"
+                className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer hover:bg-[#4fd181] transition-colors"
                 aria-label={task.completed ? `Mark task as incomplete: ${task.title}` : `Mark task as complete: ${task.title}`}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

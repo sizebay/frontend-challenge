@@ -40,9 +40,10 @@ export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
         <button
           type="submit"
           disabled={!title.trim()}
-          className="w-[44px] h-[48px] bg-[#4DA6B3] rounded-r-[4px] opacity-50
-                     flex items-center justify-center hover:opacity-100 transition-opacity
-                     focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className={`w-[44px] h-[48px] bg-[#4DA6B3] rounded-r-[4px] 
+                     flex items-center justify-center transition-opacity
+                     focus:outline-none disabled:cursor-not-allowed
+                     ${title.trim() ? 'opacity-100 hover:opacity-90 cursor-pointer' : 'opacity-50 cursor-not-allowed'}`}
           aria-label="Add task"
         >
           <svg

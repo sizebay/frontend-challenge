@@ -58,10 +58,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* Filter buttons - segundo no mobile (canto direito), primeiro no desktop */}
       <div className="flex gap-2 order-2 md:order-1 justify-end md:justify-start" role="group" aria-label="Filter tasks by status">
         <button
-          onClick={() => onFilterChange('completed')}
+          onClick={() => onFilterChange(currentFilter === 'completed' ? 'all' : 'completed')}
           aria-pressed={currentFilter === 'completed'}
           aria-label="Show completed tasks only"
-          className={`w-[64px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2
+          className={`w-[64px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2 cursor-pointer
             ${currentFilter === 'completed'
               ? 'text-[#4DA6B3] bg-[#F7F7F8] border border-[#4DA6B3]'
               : 'bg-[#FFFFFF] text-[#848484] border border-[#DBDBDB] hover:text-[#4DA6B3]'
@@ -75,10 +75,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           Done
         </button>
         <button
-          onClick={() => onFilterChange('active')}
+          onClick={() => onFilterChange(currentFilter === 'active' ? 'all' : 'active')}
           aria-pressed={currentFilter === 'active'}
           aria-label="Show pending tasks only"
-          className={`w-[83px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2
+          className={`w-[83px] h-[32px] md:h-[33px] rounded-[20px] md:rounded-[17px] text-[14px] leading-[19px] font-normal transition-colors flex items-center justify-center gap-2 cursor-pointer
             ${currentFilter === 'active'
               ? 'text-[#4DA6B3] bg-[#F7F7F8] border border-[#4DA6B3]'
               : 'bg-[#FFFFFF] text-[#848484] border border-[#DBDBDB] hover:text-[#4DA6B3]'
