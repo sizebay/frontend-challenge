@@ -66,7 +66,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
 
             <path
               d="M12 7V17M7 12H17"
-              stroke="currentColor"
+              stroke="#4DA6B3"
               strokeWidth="2"
               strokeLinecap="round"
             />

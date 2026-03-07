@@ -21,7 +21,8 @@ pnpm storybook
 ## 🛠️ Tecnologias
 
 - **React 19.2** + **TypeScript 5.9**
-- **Tailwind CSS 4.2** - Estilização
+- **Tailwind CSS 4.2** - Estilização com design tokens
+- **clsx 2.1.1** - Composição dinâmica de classes
 - **Jest 30.2** + **React Testing Library 16.3** - Testes (84% coverage)
 - **Storybook 10.2** - Documentação de componentes
 - **Vite 7.3** - Build tool
