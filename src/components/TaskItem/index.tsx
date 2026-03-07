@@ -37,6 +37,11 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   const itemRef = useRef<HTMLDivElement>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
 
+  // Sync editTitle with task.title when it changes externally
+  useEffect(() => {
+    setEditTitle(task.title);
+  }, [task.title]);
+
   useEffect(() => {
     if (isSelected && !isEditing && itemRef.current) {
       const rect = itemRef.current.getBoundingClientRect();
@@ -54,7 +59,6 @@ export const TaskItem: React.FC<TaskItemProps> = ({
       setEditTitle(task.title);
     }
     setIsEditing(false);
-    onSelect(); // Auto-seleciona após edição
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
