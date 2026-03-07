@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 /**
  * Props for TaskForm component
@@ -13,18 +13,23 @@ interface TaskFormProps {
  * Clears input after successful submission, validates non-empty titles
  */
 export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (title.trim()) {
       onSubmit(title.trim());
-      setTitle('');
+      setTitle("");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="relative w-[309px] md:w-[680px]" role="form" aria-label="Add new task">
+    <form
+      onSubmit={handleSubmit}
+      className="relative w-[309px] md:w-[680px]"
+      role="form"
+      aria-label="Add new task"
+    >
       <div className="flex">
         <input
           type="text"
@@ -41,23 +46,24 @@ export const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
           type="submit"
           disabled={!title.trim()}
           className={`w-[44px] h-[48px] bg-[#4DA6B3] rounded-r-[4px] 
-                     flex items-center justify-center transition-opacity
-                     focus:outline-none disabled:cursor-not-allowed
-                     ${title.trim() ? 'opacity-100 hover:opacity-90 cursor-pointer' : 'opacity-50 cursor-not-allowed'}`}
+               flex items-center justify-center transition-opacity
+               focus:outline-none disabled:cursor-not-allowed
+               ${title.trim() ? "opacity-100 cursor-pointer" : "opacity-50 cursor-not-allowed"}`}
           aria-label="Add task"
         >
           <svg
             width="20"
             height="20"
             viewBox="0 0 24 24"
-            fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
+            className={`transition-opacity ${title.trim() ? "opacity-100" : "opacity-50"}`}
           >
-            <circle cx="12" cy="12" r="10" stroke="white" strokeWidth="2" />
+            <circle cx="12" cy="12" r="10" fill="white" />
+
             <path
               d="M12 7V17M7 12H17"
-              stroke="white"
+              stroke="#4DA6B3"
               strokeWidth="2"
               strokeLinecap="round"
             />

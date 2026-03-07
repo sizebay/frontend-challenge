@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import type { Task } from '../../types';
+import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
+import type { Task } from "../../types";
 
 /**
  * Props for TaskItem component
@@ -24,7 +24,14 @@ interface TaskItemProps {
  * TaskItem component - Displays a single task with edit, delete, and complete actions
  * Supports double-click to edit, single-click to select, and shows tooltip on hover when selected
  */
-export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, onToggle, onUpdate, onDelete }) => {
+export const TaskItem: React.FC<TaskItemProps> = ({
+  task,
+  isSelected,
+  onSelect,
+  onToggle,
+  onUpdate,
+  onDelete,
+}) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(task.title);
   const itemRef = useRef<HTMLDivElement>(null);
@@ -35,7 +42,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
       const rect = itemRef.current.getBoundingClientRect();
       setTooltipPosition({
         top: rect.bottom - 14, // Posiciona tooltip sobrepondo a borda inferior do item
-        left: rect.left + (rect.width / 2) - 43, // Centralizado (86px/2 = 43px)
+        left: rect.left + rect.width / 2 - 43, // Centralizado (86px/2 = 43px)
       });
     }
   }, [isSelected, isEditing]);
@@ -51,9 +58,9 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       handleUpdate();
-    } else if (e.key === 'Escape') {
+    } else if (e.key === "Escape") {
       setEditTitle(task.title);
       setIsEditing(false);
     }
@@ -76,9 +83,9 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
     <div
       ref={itemRef}
       role="listitem"
-      aria-label={`Task: ${task.title}${task.completed ? ' (completed)' : ''}`}
-      className={`relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-[#DBDBDB] ${
-        isSelected ? 'bg-[#FFFFFF]' : 'bg-[#F4F4F4]'
+      aria-label={`Task: ${task.title}${task.completed ? " (completed)" : ""}`}
+      className={`relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-[#DBDBDB] rounded-r-[4px] ${
+        isSelected ? "bg-[#FFFFFF]" : "bg-[#F4F4F4]"
       }`}
       onClick={handleClick}
     >
@@ -100,11 +107,22 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                 e.stopPropagation();
                 onDelete(task.id);
               }}
-              className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer hover:bg-[#d64545] transition-colors"
+              className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer  transition-colors"
               aria-label={`Delete task: ${task.title}`}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12H19"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
             <button
@@ -112,11 +130,27 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                 e.stopPropagation();
                 onToggle(task.id);
               }}
-              className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer hover:bg-[#4fd181] transition-colors"
-              aria-label={task.completed ? `Mark task as incomplete: ${task.title}` : `Mark task as complete: ${task.title}`}
+              className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
+              aria-label={
+                task.completed
+                  ? `Mark task as incomplete: ${task.title}`
+                  : `Mark task as complete: ${task.title}`
+              }
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12L10 17L20 7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12L10 17L20 7"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
@@ -125,7 +159,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
         <>
           <span
             className={`flex-1 px-4 text-[14px] leading-[19px] font-normal cursor-pointer ${
-              task.completed ? 'line-through text-[#848484]' : 'text-[#848484]'
+              task.completed ? "line-through text-[#848484]" : "text-[#848484]"
             }`}
             onDoubleClick={handleDoubleClick}
             role="button"
@@ -142,11 +176,24 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                   e.stopPropagation();
                   onDelete(task.id);
                 }}
-                className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer hover:bg-[#d64545] transition-colors"
+                className="w-[44px] h-full bg-[#E34F4F] flex items-center justify-center cursor-pointer  transition-colors"
                 aria-label={`Delete task: ${task.title}`}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12H19" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" fill="white" />
+
+                  <path
+                    d="M9 12H15"
+                    stroke="#E34F4F"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
               <button
@@ -154,11 +201,30 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
                   e.stopPropagation();
                   onToggle(task.id);
                 }}
-                className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer hover:bg-[#4fd181] transition-colors"
-                aria-label={task.completed ? `Mark task as incomplete: ${task.title}` : `Mark task as complete: ${task.title}`}
+                className="w-[44px] h-full bg-[#5DE290] flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
+                aria-label={
+                  task.completed
+                    ? `Mark task as incomplete: ${task.title}`
+                    : `Mark task as complete: ${task.title}`
+                }
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12L10 17L20 7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" fill="white" />
+
+                  <path
+                    d="M8 12.5L11.2 15.5L16.5 9"
+                    stroke="#5DE290"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
                 </svg>
               </button>
             </div>
@@ -166,24 +232,26 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, isSelected, onSelect, 
         </>
       )}
 
-      {isSelected && !isEditing && createPortal(
-        <div 
-          className="fixed z-[9999]"
-          style={{
-            top: `${tooltipPosition.top}px`,
-            left: `${tooltipPosition.left}px`,
-          }}
-        >
-          <div className="relative w-[86px] h-[50px] bg-[#848484] rounded-[4px] flex items-center justify-center">
-            <span className="text-[14px] leading-[19px] font-normal text-white">
-              Edit task
-            </span>
-            {/* Pontinha do balão */}
-            <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[7px] border-b-[#848484]"></div>
-          </div>
-        </div>,
-        document.body
-      )}
+      {isSelected &&
+        !isEditing &&
+        createPortal(
+          <div
+            className="fixed z-[9999]"
+            style={{
+              top: `${tooltipPosition.top}px`,
+              left: `${tooltipPosition.left}px`,
+            }}
+          >
+            <div className="relative w-[86px] h-[50px] bg-[#848484] rounded-[4px] flex items-center justify-center">
+              <span className="text-[14px] leading-[19px] font-normal text-white">
+                Edit task
+              </span>
+              {/* Pontinha do balão */}
+              <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[7px] border-b-[#848484]"></div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
