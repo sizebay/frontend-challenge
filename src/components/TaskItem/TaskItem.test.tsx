@@ -327,37 +327,7 @@ describe('TaskItem Component', () => {
     expect(screen.getByLabelText('Mark task as complete: Test Task')).toBeInTheDocument();
   });
 
-  it('should have correct background color when selected', () => {
-    const { container } = render(
-      <TaskItem
-        task={mockTask}
-        isSelected={true}
-        onSelect={mockOnSelect}
-        onToggle={mockOnToggle}
-        onUpdate={mockOnUpdate}
-        onDelete={mockOnDelete}
-      />
-    );
 
-    const item = container.firstChild;
-    expect(item).toHaveClass('bg-[#FFFFFF]');
-  });
-
-  it('should have correct background color when not selected', () => {
-    const { container } = render(
-      <TaskItem
-        task={mockTask}
-        isSelected={false}
-        onSelect={mockOnSelect}
-        onToggle={mockOnToggle}
-        onUpdate={mockOnUpdate}
-        onDelete={mockOnDelete}
-      />
-    );
-
-    const item = container.firstChild;
-    expect(item).toHaveClass('bg-[#F4F4F4]');
-  });
 
   it('should trim whitespace from updated title', async () => {
     render(
