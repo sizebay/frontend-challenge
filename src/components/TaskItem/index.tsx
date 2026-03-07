@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import clsx from "clsx";
 import type { Task } from "../../types";
 
 /**
@@ -88,9 +89,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({
       ref={itemRef}
       role="listitem"
       aria-label={`Task: ${task.title}${task.completed ? " (completed)" : ""}`}
-      className={`relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-[#DBDBDB] rounded-r-[4px] ${
+      className={clsx(
+        "relative flex items-center h-[48px] w-[309px] md:w-[680px] flex-shrink-0 border border-[#DBDBDB] rounded-r-[4px]",
         isSelected ? "bg-[#FFFFFF]" : "bg-[#F4F4F4]"
-      }`}
+      )}
       onClick={handleClick}
     >
       {isEditing ? (
@@ -162,9 +164,10 @@ export const TaskItem: React.FC<TaskItemProps> = ({
       ) : (
         <>
           <span
-            className={`flex-1 px-4 text-[14px] leading-[19px] font-normal cursor-pointer ${
-              task.completed ? "line-through text-[#848484]" : "text-[#848484]"
-            }`}
+            className={clsx(
+              "flex-1 px-4 text-[14px] leading-[19px] font-normal cursor-pointer text-[#848484]",
+              task.completed && "line-through"
+            )}
             onDoubleClick={handleDoubleClick}
             role="button"
             tabIndex={0}
