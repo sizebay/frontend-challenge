@@ -1,7 +1,9 @@
-import React, { useState, useRef, useEffect } from "react";
-import { createPortal } from "react-dom";
+import React, { useRef, useEffect, useState } from "react";
 import clsx from "clsx";
 import type { Task } from "../../types";
+import { useTaskEdit } from "../../hooks/useTaskEdit";
+import { TaskTooltip } from "../TaskTooltip";
+import { TaskActions } from "../TaskActions";
 
 /**
  * Props for TaskItem component
@@ -33,43 +35,28 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   onUpdate,
   onDelete,
 }) => {
-  const [isEditing, setIsEditing] = useState(false);
-  const [editTitle, setEditTitle] = useState(task.title);
   const itemRef = useRef<HTMLDivElement>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
 
-  // Sync editTitle with task.title when it changes externally
-  useEffect(() => {
-    setEditTitle(task.title);
-  }, [task.title]);
+  const {
+    isEditing,
+    editTitle,
+    setEditTitle,
+    handleUpdate,
+    handleKeyDown,
+    startEditing,
+  } = useTaskEdit(task.title, (newTitle: string) => onUpdate(task.id, newTitle));
 
+  // Calculate tooltip position when selected
   useEffect(() => {
     if (isSelected && !isEditing && itemRef.current) {
       const rect = itemRef.current.getBoundingClientRect();
       setTooltipPosition({
-        top: rect.bottom - 14, // Posiciona tooltip sobrepondo a borda inferior do item
-        left: rect.left + rect.width / 2 - 43, // Centralizado (86px/2 = 43px)
+        top: rect.bottom - 14,
+        left: rect.left + rect.width / 2 - 43, // Center (86px/2 = 43px)
       });
     }
   }, [isSelected, isEditing]);
-
-  const handleUpdate = () => {
-    if (editTitle.trim()) {
-      onUpdate(task.id, editTitle.trim());
-    } else {
-      setEditTitle(task.title);
-    }
-    setIsEditing(false);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      handleUpdate();
-    } else if (e.key === "Escape") {
-      setEditTitle(task.title);
-      setIsEditing(false);
-    }
-  };
 
   const handleClick = () => {
     if (!isEditing) {
@@ -80,7 +67,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
   const handleDoubleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!isEditing) {
-      setIsEditing(true);
+      startEditing();
     }
   };
 
@@ -107,64 +94,12 @@ export const TaskItem: React.FC<TaskItemProps> = ({
             className="flex-1 px-4 border border-primary text-[14px] leading-[19px] font-normal text-text-primary focus:outline-none h-full"
             autoFocus
           />
-          <div className="flex absolute right-0 top-0 h-full">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete(task.id);
-              }}
-              className="w-[44px] h-full bg-danger flex items-center justify-center cursor-pointer  transition-colors"
-              aria-label={`Delete task: ${task.title}`}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" fill="white" />
-
-                <path
-                  d="M9 12H15"
-                  stroke="#E34F4F"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggle(task.id);
-              }}
-              className="w-[44px] h-full bg-success flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
-              aria-label={
-                task.completed
-                  ? `Mark task as incomplete: ${task.title}`
-                  : `Mark task as complete: ${task.title}`
-              }
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" fill="white" />
-
-                <path
-                  d="M8 12.5L11.2 15.5L16.5 9"
-                  stroke="#5DE290"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  fill="none"
-                />
-              </svg>
-            </button>
-          </div>
+          <TaskActions
+            taskTitle={task.title}
+            isCompleted={task.completed}
+            onDelete={() => onDelete(task.id)}
+            onToggle={() => onToggle(task.id)}
+          />
         </>
       ) : (
         <>
@@ -182,88 +117,19 @@ export const TaskItem: React.FC<TaskItemProps> = ({
           </span>
 
           {isSelected && (
-            <div className="flex absolute right-0 top-0 h-full">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDelete(task.id);
-                }}
-                className="w-[44px] h-full bg-danger flex items-center justify-center cursor-pointer  transition-colors"
-                aria-label={`Delete task: ${task.title}`}
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" fill="white" />
-
-                  <path
-                    d="M9 12H15"
-                    stroke="#E34F4F"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </button>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggle(task.id);
-                }}
-                className="w-[44px] h-full bg-success flex items-center justify-center cursor-pointer  transition-colors rounded-r-[4px]"
-                aria-label={
-                  task.completed
-                    ? `Mark task as incomplete: ${task.title}`
-                    : `Mark task as complete: ${task.title}`
-                }
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" fill="white" />
-
-                  <path
-                    d="M8 12.5L11.2 15.5L16.5 9"
-                    stroke="#5DE290"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    fill="none"
-                  />
-                </svg>
-              </button>
-            </div>
+            <TaskActions
+              taskTitle={task.title}
+              isCompleted={task.completed}
+              onDelete={() => onDelete(task.id)}
+              onToggle={() => onToggle(task.id)}
+            />
           )}
         </>
       )}
 
-      {isSelected &&
-        !isEditing &&
-        createPortal(
-          <div
-            className="fixed z-[9999]"
-            style={{
-              top: `${tooltipPosition.top}px`,
-              left: `${tooltipPosition.left}px`,
-            }}
-          >
-            <div className="relative w-[86px] h-[50px] bg-gray-medium rounded-[4px] flex items-center justify-center">
-              <span className="text-[14px] leading-[19px] font-normal text-white">
-                Edit task
-              </span>
-              {/* Pontinha do balão */}
-              <div className="absolute -top-[6px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[7px] border-b-gray-medium"></div>
-            </div>
-          </div>,
-          document.body,
-        )}
+      {isSelected && !isEditing && (
+        <TaskTooltip position={tooltipPosition} />
+      )}
     </div>
   );
 };
